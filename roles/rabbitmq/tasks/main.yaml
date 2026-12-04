@@ -1,7 +1,3 @@
-- name: copy rabbitmq repo
-  copy:
-    src: rabbitmq.repo
-    dest: /etc/yum.repos.d/rabbitmq.repo
 
 - name: copy rabbitmq repo
   copy:
@@ -22,12 +18,12 @@
     enabled: yes
 
 - name: Install boto3 and botocore via pip
-      ansible.builtin.pip:
-        name:
-          - boto3
-          - botocore
-        state: present
-        executable: pip3.9
+  ansible.builtin.pip:
+    name:
+      - boto3
+      - botocore
+    state: present
+    executable: pip3.9
 
 - name: create rabbitmq user
   community.rabbitmq.rabbitmq_user:
